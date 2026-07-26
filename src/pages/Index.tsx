@@ -48,22 +48,22 @@ const Index = () => {
       </section>
 
       {/* About Section */}
-      <section id="about" className="min-h-screen py-20">
+      <section id="about" className="min-h-fit py-16 md:py-24">
         <About />
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="min-h-screen py-20">
+      <section id="skills" className="min-h-fit py-16 md:py-24">
         <Skills />
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="min-h-screen py-20">
+      <section id="projects" className="min-h-fit py-16 md:py-24">
         <Projects />
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="min-h-screen py-20">
+      <section id="contact" className="min-h-fit py-16 md:py-24">
         <Contact />
       </section>
 

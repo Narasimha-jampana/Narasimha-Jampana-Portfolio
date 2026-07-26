@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Github, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface NavigationProps {
@@ -43,7 +43,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent cursor-pointer" onClick={() => scrollToSection('home')}>
             SNRJ
           </div>
 
@@ -63,6 +63,28 @@ const Navigation = ({ activeSection }: NavigationProps) => {
                 )}
               </button>
             ))}
+
+            {/* Social Links */}
+            <div className="flex items-center space-x-3 border-l border-slate-700 pl-6">
+              <a
+                href="https://github.com/Narasimha-jampana"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-blue-400 transition-colors p-1.5 rounded-lg hover:bg-slate-800"
+                title="GitHub Profile"
+              >
+                <Github size={20} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/subba-narasimha-reddy-jampana-a059b6343"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-cyan-400 transition-colors p-1.5 rounded-lg hover:bg-slate-800"
+                title="LinkedIn Profile"
+              >
+                <Linkedin size={20} />
+              </a>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -76,7 +98,7 @@ const Navigation = ({ activeSection }: NavigationProps) => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 p-4 bg-slate-800/90 backdrop-blur-lg rounded-lg border border-white/10">
+          <div className="md:hidden mt-4 p-4 bg-slate-800/95 backdrop-blur-lg rounded-lg border border-white/10 space-y-2">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -88,11 +110,30 @@ const Navigation = ({ activeSection }: NavigationProps) => {
                 {item.label}
               </button>
             ))}
+            <div className="flex items-center space-x-4 pt-3 border-t border-slate-700">
+              <a
+                href="https://github.com/Narasimha-jampana"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center text-sm text-gray-300 hover:text-blue-400"
+              >
+                <Github size={18} className="mr-2" /> GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/subba-narasimha-reddy-jampana-a059b6343"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center text-sm text-gray-300 hover:text-cyan-400"
+              >
+                <Linkedin size={18} className="mr-2" /> LinkedIn
+              </a>
+            </div>
           </div>
         )}
       </div>
     </nav>
   );
 };
+
 
 export default Navigation;

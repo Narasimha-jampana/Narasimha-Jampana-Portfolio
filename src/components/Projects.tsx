@@ -187,9 +187,10 @@ const Projects = () => {
       </div>
 
       {/* Future Projects Section */}
-      <Card className="bg-gradient-to-r from-slate-800/30 to-slate-700/30 backdrop-blur-lg border-slate-600/50 max-w-4xl mx-auto">
-        <CardContent className="p-8 text-center bg-sky-800 mx-0 my-0 px-[32px] rounded-none">
+      <Card className="bg-slate-800/50 backdrop-blur-lg border-slate-700/50 max-w-4xl mx-auto">
+        <CardContent className="p-8 text-center">
           <h3 className="text-2xl font-semibold text-white mb-4">More Projects Coming Soon</h3>
+
           <p className="text-gray-300 mb-6 leading-relaxed">
             I'm continuously working on new projects to expand my portfolio and explore different 
             technologies. Stay tuned for web applications, data analysis projects, and more innovative solutions.

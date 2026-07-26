@@ -1,11 +1,11 @@
 
 import { useState, useEffect } from 'react';
-import { ArrowDown, Download, Mail } from 'lucide-react';
+import { ArrowDown, Download, Mail, Github, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Hero = () => {
   const [displayText, setDisplayText] = useState('');
-  const fullText = "Aspiring Python Developer | Future Innovator";
+  const fullText = "Python Developer & Full Stack Engineer | AI/ML Enthusiast";
 
   useEffect(() => {
     let index = 0;
@@ -16,7 +16,7 @@ const Hero = () => {
       } else {
         clearInterval(timer);
       }
-    }, 100);
+    }, 80);
 
     return () => clearInterval(timer);
   }, []);
@@ -45,7 +45,7 @@ const Hero = () => {
               <img 
                 src="/profile.jpg" 
                 alt="Subba Narasimha Reddy Jampana" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
@@ -63,24 +63,22 @@ const Hero = () => {
         </h2>
 
         {/* Animated Tagline */}
-        <div className="text-xl md:text-2xl text-gray-300 mb-8 h-8 animate-fade-in delay-1000">
+        <div className="text-xl md:text-2xl text-gray-300 mb-8 min-h-[2rem] animate-fade-in delay-1000">
           {displayText}
           <span className="animate-pulse">|</span>
         </div>
 
         {/* Introduction */}
-        <p className="text-lg md:text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in delay-1500">
-          Hello! I'm a passionate and aspiring programmer currently pursuing my B.Tech in Computer Science. 
-          I specialize in Python programming and have basic knowledge of HTML and CSS. Currently seeking 
-          internship opportunities to grow and apply my skills in real-world projects.
+        <p className="text-lg md:text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in delay-1500">
+          Hello! I'm a results-driven Computer Science Engineer specializing in Python, JavaScript, React, and Full-Stack Web Development with AI integration. Experienced in building production web applications using Flask, Firebase, Tailwind CSS, and OpenAI APIs. Currently seeking internship opportunities to build impactful, intelligent products.
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 animate-fade-in delay-2000">
+        <div className="flex flex-wrap gap-4 justify-center items-center mb-16 animate-fade-in delay-2000">
           <a href="/Subba_Narasimha_Reddy_Jampana.pdf" download>
             <Button 
               size="lg" 
-              className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-blue-500/25"
+              className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-7 py-3 rounded-full font-semibold shadow-lg shadow-blue-500/25 transition-all duration-300 transform hover:scale-105"
             >
               <Download className="mr-2 h-5 w-5" />
               Download Resume
@@ -88,15 +86,36 @@ const Hero = () => {
           </a>
           <a href="https://mail.google.com/mail/?view=cm&to=narasimhajampana12@gmail.com&su=Internship%20Opportunity" target="_blank" rel="noopener noreferrer">
             <Button 
-              variant="outline" 
               size="lg"
-              className="border-2 border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105"
+              className="bg-slate-900/90 hover:bg-blue-600 border-2 border-blue-400 text-blue-300 hover:text-white px-7 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 transform hover:scale-105"
             >
-              <Mail className="mr-2 h-5 w-5" />
+              <Mail className="mr-2 h-5 w-5 text-blue-400 group-hover:text-white" />
               Hire Me for Internship
             </Button>
           </a>
+          <a href="https://github.com/Narasimha-jampana" target="_blank" rel="noopener noreferrer">
+            <Button
+              size="lg"
+              className="bg-slate-900/90 hover:bg-slate-800 border-2 border-slate-600 hover:border-blue-400 text-slate-200 hover:text-blue-400 px-6 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 transform hover:scale-105"
+              title="GitHub Profile"
+            >
+              <Github className="h-5 w-5 mr-2 text-slate-200 group-hover:text-blue-400" />
+              GitHub
+            </Button>
+          </a>
+          <a href="https://www.linkedin.com/in/subba-narasimha-reddy-jampana-a059b6343" target="_blank" rel="noopener noreferrer">
+            <Button
+              size="lg"
+              className="bg-slate-900/90 hover:bg-slate-800 border-2 border-slate-600 hover:border-cyan-400 text-slate-200 hover:text-cyan-400 px-6 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 transform hover:scale-105"
+              title="LinkedIn Profile"
+            >
+              <Linkedin className="h-5 w-5 mr-2 text-slate-200 group-hover:text-cyan-400" />
+              LinkedIn
+            </Button>
+          </a>
         </div>
+
+
 
         {/* Quick Navigation */}
         <div className="flex justify-center space-x-8 mb-16 animate-fade-in delay-2500">

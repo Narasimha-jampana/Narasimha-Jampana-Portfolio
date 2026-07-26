@@ -1,203 +1,153 @@
-
 import { useState, useEffect, useRef } from 'react';
-import { Code2, Palette, Globe } from 'lucide-react';
+import { Code2, Globe, Database, Terminal, Cpu, Layers, GitBranch, Sparkles } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
-interface SkillBarProps {
-  skill: string;
-  level: number;
-  color: string;
+interface SkillItem {
+  name: string;
+  level: number; // 0-100
+  badge: 'Advanced' | 'Intermediate' | 'Foundational';
+  category: string;
   icon: React.ReactNode;
-  delay: number;
+  color: string;
 }
 
-const SkillBar = ({ skill, level, color, icon, delay }: SkillBarProps) => {
+const Skills = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [animatedLevel, setAnimatedLevel] = useState(0);
-  const barRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          setTimeout(() => {
-            setAnimatedLevel(level);
-          }, delay);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.2 }
     );
 
-    if (barRef.current) {
-      observer.observe(barRef.current);
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
     }
 
     return () => observer.disconnect();
-  }, [level, delay]);
+  }, []);
 
-  return (
-    <div ref={barRef} className="mb-8">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center">
-          <div className={`w-10 h-10 rounded-lg flex items-center justify-center mr-3 ${color}`}>
-            {icon}
-          </div>
-          <span className="text-lg font-semibold text-white">{skill}</span>
-        </div>
-        
-      </div>
-      
-      <div className="relative">
-        {/* Background bar */}
-        <div className="w-full h-4 bg-slate-700/50 rounded-full overflow-hidden shadow-inner">
-          {/* Progress bar */}
-          <div 
-            className={`h-full rounded-full transition-all duration-2000 ease-out relative overflow-hidden`}
-            style={{ 
-              width: `${animatedLevel}%`,
-              background: `linear-gradient(90deg, ${color.includes('blue') ? '#3B82F6, #06B6D4' : color.includes('orange') ? '#F97316, #EF4444' : '#06B6D4, #8B5CF6'})`
-            }}
-          >
-            {/* Shine effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse"></div>
-          </div>
-        </div>
-        
-        {/* Floating indicator */}
-      </div>
-    </div>
-  );
-};
-
-const Skills = () => {
-  const skills = [
+  const skillCategories = [
     {
-      skill: "Python Programming",
-      level: 85,
-      color: "bg-gradient-to-r from-blue-500 to-blue-600",
-      icon: <Code2 className="h-5 w-5 text-white" />,
-      delay: 200
+      title: "Core Languages & Frontend",
+      icon: <Globe className="h-5 w-5 text-blue-400" />,
+      skills: [
+        { name: "Python", level: 85, badge: "Advanced", icon: <Code2 className="h-4 w-4 text-blue-400" />, color: "from-blue-500 to-cyan-500" },
+        { name: "JavaScript", level: 80, badge: "Intermediate", icon: <Code2 className="h-4 w-4 text-yellow-400" />, color: "from-yellow-500 to-amber-500" },
+        { name: "React", level: 78, badge: "Intermediate", icon: <Layers className="h-4 w-4 text-cyan-400" />, color: "from-cyan-500 to-blue-500" },
+        { name: "HTML5 / CSS3", level: 85, badge: "Advanced", icon: <Globe className="h-4 w-4 text-orange-400" />, color: "from-orange-500 to-rose-500" },
+        { name: "Tailwind CSS", level: 82, badge: "Intermediate", icon: <Globe className="h-4 w-4 text-teal-400" />, color: "from-teal-500 to-emerald-500" },
+      ]
     },
     {
-      skill: "Fullstack With AI",
-      level: 75,
-      color: "bg-gradient-to-r from-purple-500 to-violet-500",
-      icon: <Globe className="h-5 w-5 text-white" />,
-      delay: 400
+      title: "Backend, Cloud & AI Integration",
+      icon: <Cpu className="h-5 w-5 text-purple-400" />,
+      skills: [
+        { name: "Firebase", level: 80, badge: "Intermediate", icon: <Database className="h-4 w-4 text-amber-400" />, color: "from-amber-500 to-orange-500" },
+        { name: "Flask & REST APIs", level: 75, badge: "Intermediate", icon: <Terminal className="h-4 w-4 text-emerald-400" />, color: "from-emerald-500 to-teal-500" },
+        { name: "OpenAI API", level: 80, badge: "Intermediate", icon: <Sparkles className="h-4 w-4 text-purple-400" />, color: "from-purple-500 to-indigo-500" },
+        { name: "Git & GitHub", level: 85, badge: "Advanced", icon: <GitBranch className="h-4 w-4 text-rose-400" />, color: "from-rose-500 to-pink-500" },
+      ]
     },
     {
-      skill: "Python with DSA",
-      level: 80,
-      color: "bg-gradient-to-r from-cyan-500 to-purple-500",
-      icon: <Code2 className="h-5 w-5 text-white" />,
-      delay: 600
+      title: "Computer Science & Problem Solving",
+      icon: <Terminal className="h-5 w-5 text-green-400" />,
+      skills: [
+        { name: "Data Structures & Algorithms", level: 80, badge: "Intermediate", icon: <Code2 className="h-4 w-4 text-green-400" />, color: "from-green-500 to-emerald-600" },
+        { name: "Object-Oriented Programming (Python / Java)", level: 80, badge: "Intermediate", icon: <Code2 className="h-4 w-4 text-indigo-400" />, color: "from-indigo-500 to-purple-600" },
+      ]
     }
   ];
 
+  const getBadgeStyle = (badge: string) => {
+    switch (badge) {
+      case 'Advanced':
+        return 'bg-blue-500/20 text-blue-300 border-blue-500/40';
+      case 'Intermediate':
+        return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      default:
+        return 'bg-slate-700/50 text-slate-300 border-slate-600';
+    }
+  };
+
   return (
-    <div className="container mx-auto px-6">
+    <div ref={sectionRef} className="container mx-auto px-6 max-w-6xl">
+      {/* Heading */}
       <div className="text-center mb-16">
         <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-          Skills & Expertise
+          Technical Skills &amp; Stack
         </h2>
         <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto rounded-full mb-6"></div>
         <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-          Here's a breakdown of my technical skills and proficiency levels
+          An honest breakdown of my technical capabilities, frameworks, and tools derived from building production web applications.
         </p>
       </div>
 
-      <div className="max-w-4xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Skills Progress Bars */}
-          <div>
-            <Card className="bg-slate-800/50 backdrop-blur-lg border-slate-700/50">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-semibold text-white mb-8 text-center">Technical Proficiency</h3>
-                <div className="space-y-4">
-                  {skills.map((skill, index) => (
-                    <div key={index} className="flex items-center">
-                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center mr-3 ${skill.color}`}>
+      {/* Skills Grid */}
+      <div className="grid lg:grid-cols-3 gap-8 mb-12">
+        {skillCategories.map((category, idx) => (
+          <Card key={idx} className="bg-slate-800/50 backdrop-blur-lg border-slate-700/50 hover:border-blue-500/40 transition-all duration-300 h-full flex flex-col justify-between">
+            <CardContent className="p-6">
+              <div className="flex items-center mb-6 pb-4 border-b border-slate-700/50">
+                <div className="w-10 h-10 rounded-lg bg-slate-700/50 flex items-center justify-center mr-3">
+                  {category.icon}
+                </div>
+                <h3 className="text-xl font-semibold text-white">{category.title}</h3>
+              </div>
+
+              <div className="space-y-6">
+                {category.skills.map((skill, sIdx) => (
+                  <div key={sIdx} className="space-y-2">
+                    <div className="flex items-center justify-between text-sm">
+                      <div className="flex items-center space-x-2">
                         {skill.icon}
+                        <span className="font-medium text-gray-200">{skill.name}</span>
                       </div>
-                      <span className="text-lg font-semibold text-white">{skill.skill}</span>
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getBadgeStyle(skill.badge)}`}>
+                        {skill.badge}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
 
-          {/* Skills Description */}
-          <div className="space-y-6">
-            <Card className="bg-slate-800/50 backdrop-blur-lg border-slate-700/50 hover:border-blue-500/50 transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mr-3">
-                    <Code2 className="h-4 w-4 text-white" />
+                    {/* Progress Bar */}
+                    <div className="w-full h-2.5 bg-slate-700/60 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full bg-gradient-to-r ${skill.color} transition-all duration-1000 ease-out`}
+                        style={{ width: isVisible ? `${skill.level}%` : '0%' }}
+                      ></div>
+                    </div>
                   </div>
-                  <h4 className="text-xl font-semibold text-blue-400">Python Programming</h4>
-                </div>
-                <p className="text-gray-300 text-sm">
-                  My primary programming language. I've built various projects including bill generation systems, 
-                  eligibility checkers, and more. Comfortable with core Python concepts and libraries.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 backdrop-blur-lg border-slate-700/50 hover:border-purple-500/50 transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-violet-500 rounded-lg flex items-center justify-center mr-3">
-                    <Globe className="h-4 w-4 text-white" />
-                  </div>
-                  <h4 className="text-xl font-semibold text-purple-400">Fullstack With AI</h4>
-                </div>
-                <p className="text-gray-300 text-sm">
-                  Building end-to-end applications leveraging AI tools and frameworks.
-                  Combining frontend and backend skills with AI-powered development.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 backdrop-blur-lg border-slate-700/50 hover:border-cyan-500/50 transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-lg flex items-center justify-center mr-3">
-                    <Code2 className="h-4 w-4 text-white" />
-                  </div>
-                  <h4 className="text-xl font-semibold text-cyan-400">Python with DSA</h4>
-                </div>
-                <p className="text-gray-300 text-sm">
-                  Strong foundation in Data Structures and Algorithms using Python.
-                  Problem-solving skills with efficient algorithmic approaches.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Learning Goals */}
-        <Card className="mt-12 bg-gradient-to-r from-slate-800/50 to-slate-700/50 backdrop-blur-lg border-slate-600/50">
-          <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-semibold text-white mb-4">Currently Learning</h3>
-            <div className="flex flex-wrap justify-center gap-3">
-              <span className="px-4 py-2 bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-full text-green-400 font-medium">
-                JavaScript
-              </span>
-              <span className="px-4 py-2 bg-gradient-to-r from-purple-500/20 to-violet-500/20 border border-purple-500/30 rounded-full text-purple-400 font-medium">
-                React
-              </span>
-              <span className="px-4 py-2 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 rounded-full text-yellow-400 font-medium">
-                Data Structures
-              </span>
-            </div>
-            <p className="text-gray-400 mt-4">
-              Always expanding my skill set to stay current with technology trends
-            </p>
-          </CardContent>
-        </Card>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
+
+      {/* Currently Learning Section - Properly Spaced Container */}
+      <Card className="bg-gradient-to-r from-slate-800/60 to-slate-800/40 backdrop-blur-lg border-slate-700/50">
+        <CardContent className="p-8 text-center">
+          <h3 className="text-xl font-semibold text-white mb-4 flex items-center justify-center gap-2">
+            <Sparkles className="h-5 w-5 text-cyan-400" />
+            Currently Expanding Technical Expertise In:
+          </h3>
+          <div className="flex flex-wrap justify-center gap-3">
+            <span className="px-4 py-2 bg-blue-500/10 border border-blue-500/30 rounded-full text-blue-400 text-sm font-medium">
+              TypeScript &amp; Advanced React Hooks
+            </span>
+            <span className="px-4 py-2 bg-purple-500/10 border border-purple-500/30 rounded-full text-purple-400 text-sm font-medium">
+              Scalable Microservices Architecture
+            </span>
+            <span className="px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-400 text-sm font-medium">
+              Machine Learning Model Deployment
+            </span>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };

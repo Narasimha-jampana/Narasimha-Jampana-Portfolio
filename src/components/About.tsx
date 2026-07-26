@@ -42,25 +42,40 @@ const About = () => {
               <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mr-4">
                 <GraduationCap className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-2xl font-semibold text-white">Education</h3>
+              <h3 className="text-2xl font-semibold text-white">Education Timeline</h3>
             </div>
             <div className="space-y-6">
               <div className="border-l-4 border-blue-500 pl-6">
-                <h4 className="text-xl font-semibold text-blue-400 mb-2">
-                  B.Tech in Computer Science
+                <h4 className="text-xl font-semibold text-blue-400 mb-1">
+                  B.Tech in CSE (AI &amp; ML)
                 </h4>
-                <p className="text-gray-300 mb-1">Currently Pursuing</p>
+                <p className="text-cyan-300 font-medium text-sm mb-1">
+                  Rajeev Gandhi Memorial College of Eng. &amp; Tech. | 2024 – 2028
+                </p>
                 <p className="text-gray-400 text-sm">
-                  Expanding my knowledge in advanced programming concepts, algorithms, and software development methodologies.
+                  Specializing in Artificial Intelligence &amp; Machine Learning algorithms, advanced software development, and AI integrations. Expected Graduation: Mar 2028.
                 </p>
               </div>
               <div className="border-l-4 border-cyan-500 pl-6">
-                <h4 className="text-xl font-semibold text-cyan-400 mb-2">
-                  Diploma in Computer Science
+                <h4 className="text-xl font-semibold text-cyan-400 mb-1">
+                  Diploma in Computer Science Engineering
                 </h4>
-                <p className="text-gray-300 mb-1">2022 - 2025</p>
+                <p className="text-cyan-300 font-medium text-sm mb-1">
+                  SVCM Polytechnic, Badvel | 2022 – 2025
+                </p>
                 <p className="text-gray-400 text-sm">
-                  Built foundational knowledge in programming, computer systems, and software development.
+                  Built strong core foundations in computer programming, web technologies, operating systems, and data structures.
+                </p>
+              </div>
+              <div className="border-l-4 border-emerald-500 pl-6">
+                <h4 className="text-xl font-semibold text-emerald-400 mb-1">
+                  Secondary School Certificate (SSC)
+                </h4>
+                <p className="text-cyan-300 font-medium text-sm mb-1">
+                  Montessori EM High School, Mydukur | 2021 – 2022
+                </p>
+                <p className="text-gray-400 text-sm">
+                  Completed secondary education with top honors in mathematics and science.
                 </p>
               </div>
             </div>
@@ -76,22 +91,26 @@ const About = () => {
               <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg flex items-center justify-center mr-4">
                 <Code className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-2xl font-semibold text-white">Technical Skills Snapshot</h3>
+              <h3 className="text-2xl font-semibold text-white">Technical Stack Snapshot</h3>
             </div>
-            <div className="flex flex-wrap justify-center gap-4">
-              <span className="px-4 py-2 bg-gradient-to-r from-blue-500/20 to-blue-600/20 border border-blue-500/30 rounded-full text-blue-400 font-medium">
-                Python Programming Language
+            <div className="flex flex-wrap justify-center gap-3">
+              <span className="px-4 py-2 bg-blue-500/20 border border-blue-500/30 rounded-full text-blue-400 font-medium text-sm">
+                Python &amp; Flask APIs
               </span>
-              <span className="px-4 py-2 bg-gradient-to-r from-green-500/20 to-emerald-600/20 border border-green-500/30 rounded-full text-green-400 font-medium">
-                Python with DSA
+              <span className="px-4 py-2 bg-cyan-500/20 border border-cyan-500/30 rounded-full text-cyan-400 font-medium text-sm">
+                JavaScript &amp; React
               </span>
-              <span className="px-4 py-2 bg-gradient-to-r from-purple-500/20 to-violet-600/20 border border-purple-500/30 rounded-full text-purple-400 font-medium">
-                Fullstack With AI
+              <span className="px-4 py-2 bg-purple-500/20 border border-purple-500/30 rounded-full text-purple-400 font-medium text-sm">
+                Generative AI &amp; OpenAI Integration
+              </span>
+              <span className="px-4 py-2 bg-emerald-500/20 border border-emerald-500/30 rounded-full text-emerald-400 font-medium text-sm">
+                Firebase &amp; Full-Stack Web Development
               </span>
             </div>
           </CardContent>
         </Card>
       </div>
+
     </div>
   );
 };
