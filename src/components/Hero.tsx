@@ -1,149 +1,106 @@
+import { ArrowRight, Mail } from 'lucide-react';
+import { profile } from '@/data/profile';
+import { socialLinks } from '@/data/socialLinks';
+import { SocialIcon } from '@/components/SocialIcon';
+import { ResumeDownload } from '@/components/ResumeDownload';
 
-import { useState, useEffect } from 'react';
-import { ArrowDown, Download, Mail, Github, Linkedin } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-
-const Hero = () => {
-  const [displayText, setDisplayText] = useState('');
-  const fullText = "Python Developer & Full Stack Engineer | AI/ML Enthusiast";
-
-  useEffect(() => {
-    let index = 0;
-    const timer = setInterval(() => {
-      if (index < fullText.length) {
-        setDisplayText(fullText.slice(0, index + 1));
-        index++;
-      } else {
-        clearInterval(timer);
-      }
-    }, 80);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const scrollToAbout = () => {
-    const element = document.getElementById('about');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export function Hero() {
+  const heroProfiles = socialLinks.filter((item) => item.id !== 'email');
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-6">
-      <div className="text-center max-w-4xl mx-auto">
-        {/* Profile Image */}
-        <div className="relative mb-8 inline-block">
-          <div className="w-40 h-40 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 p-1 shadow-lg shadow-blue-500/20 transition-transform duration-300 hover:scale-105">
-            <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center overflow-hidden">
-              <img 
-                src="/profile.jpg" 
-                alt="Subba Narasimha Reddy Jampana" 
-                className="w-full h-full object-cover object-top"
+    <section
+      id="home"
+      className="scroll-mt-20 border-b border-border bg-background py-10 sm:py-14 lg:py-16"
+    >
+      <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        {/* Left Column (~60%) */}
+        <div className="order-2 lg:order-1 lg:col-span-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            <span>{profile.availability}</span>
+          </div>
+
+          <h1
+            className="mt-4 font-heading font-extrabold tracking-tight text-foreground"
+            style={{ fontSize: 'clamp(2.125rem, 4.2vw, 3.625rem)', lineHeight: 1.08 }}
+          >
+            {profile.fullName}
+          </h1>
+
+          <p
+            className="mt-2.5 font-heading font-bold text-primary"
+            style={{ fontSize: 'clamp(1.2rem, 2vw, 1.5rem)' }}
+          >
+            {profile.role}
+          </p>
+
+          <p className="mt-1.5 font-mono text-xs font-medium text-muted-foreground sm:text-sm">
+            {profile.primaryStack.join(' • ')}
+          </p>
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+            {profile.heroIntro}
+          </p>
+
+          {/* Primary Actions */}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary-hover"
+            >
+              <span>View Projects</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <ResumeDownload
+              label="Download Resume"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors duration-200 hover:bg-muted"
+            />
+
+            <a
+              href="#contact"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3 py-2.5 text-sm font-semibold text-primary transition-colors duration-200 hover:underline"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          {/* Profile Links */}
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            {heroProfiles.map((link) => (
+              <a
+                key={link.id}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                title={link.label}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors duration-200 hover:border-primary/40 hover:text-primary"
+              >
+                <SocialIcon id={link.id} className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Column (~40%): Portrait */}
+        <div className="order-1 flex justify-start lg:order-2 lg:col-span-5 lg:justify-end">
+          <div className="w-44 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-sm sm:w-56 lg:w-full lg:max-w-[340px]">
+            <div className="aspect-square w-full overflow-hidden rounded-xl bg-surface">
+              <img
+                src={profile.portraitPath}
+                alt={profile.portraitAlt}
+                width={340}
+                height={340}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover object-top"
               />
             </div>
           </div>
-          {/* Floating elements around profile */}
-          <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-400/20 rounded-full animate-bounce delay-300"></div>
-          <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-cyan-400/20 rounded-full animate-bounce delay-700"></div>
         </div>
-
-        {/* Name */}
-        <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-white via-blue-200 to-cyan-200 bg-clip-text text-transparent animate-fade-in">
-          Subba Narasimha Reddy
-        </h1>
-        <h2 className="text-4xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent animate-fade-in delay-500">
-          Jampana
-        </h2>
-
-        {/* Animated Tagline */}
-        <div className="text-xl md:text-2xl text-gray-300 mb-8 min-h-[2rem] animate-fade-in delay-1000">
-          {displayText}
-          <span className="animate-pulse">|</span>
-        </div>
-
-        {/* Introduction */}
-        <p className="text-lg md:text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in delay-1500">
-          Hello! I'm a results-driven Computer Science Engineer specializing in Python, JavaScript, React, and Full-Stack Web Development with AI integration. Experienced in building production web applications using Flask, Firebase, Tailwind CSS, and OpenAI APIs. Currently seeking internship opportunities to build impactful, intelligent products.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap gap-4 justify-center items-center mb-16 animate-fade-in delay-2000">
-          <a href="/Subba_Narasimha_Reddy_Jampana.pdf" download>
-            <Button 
-              size="lg" 
-              className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-7 py-3 rounded-full font-semibold shadow-lg shadow-blue-500/25 transition-all duration-300 transform hover:scale-105"
-            >
-              <Download className="mr-2 h-5 w-5" />
-              Download Resume
-            </Button>
-          </a>
-          <a href="https://mail.google.com/mail/?view=cm&to=narasimhajampana12@gmail.com&su=Internship%20Opportunity" target="_blank" rel="noopener noreferrer">
-            <Button 
-              size="lg"
-              className="bg-slate-900/90 hover:bg-blue-600 border-2 border-blue-400 text-blue-300 hover:text-white px-7 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 transform hover:scale-105"
-            >
-              <Mail className="mr-2 h-5 w-5 text-blue-400 group-hover:text-white" />
-              Hire Me for Internship
-            </Button>
-          </a>
-          <a href="https://github.com/Narasimha-jampana" target="_blank" rel="noopener noreferrer">
-            <Button
-              size="lg"
-              className="bg-slate-900/90 hover:bg-slate-800 border-2 border-slate-600 hover:border-blue-400 text-slate-200 hover:text-blue-400 px-6 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 transform hover:scale-105"
-              title="GitHub Profile"
-            >
-              <Github className="h-5 w-5 mr-2 text-slate-200 group-hover:text-blue-400" />
-              GitHub
-            </Button>
-          </a>
-          <a href="https://www.linkedin.com/in/subba-narasimha-reddy-jampana-a059b6343" target="_blank" rel="noopener noreferrer">
-            <Button
-              size="lg"
-              className="bg-slate-900/90 hover:bg-slate-800 border-2 border-slate-600 hover:border-cyan-400 text-slate-200 hover:text-cyan-400 px-6 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 transform hover:scale-105"
-              title="LinkedIn Profile"
-            >
-              <Linkedin className="h-5 w-5 mr-2 text-slate-200 group-hover:text-cyan-400" />
-              LinkedIn
-            </Button>
-          </a>
-        </div>
-
-
-
-        {/* Quick Navigation */}
-        <div className="flex justify-center space-x-8 mb-16 animate-fade-in delay-2500">
-          {['About Me', 'Projects', 'Contact'].map((item, index) => (
-            <button
-              key={item}
-              onClick={() => {
-                const sectionId = item.toLowerCase().replace(' ', '').replace('me', '');
-                const element = document.getElementById(sectionId === 'aboutme' ? 'about' : sectionId);
-                if (element) element.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="text-gray-400 hover:text-blue-400 transition-all duration-300 font-medium hover:scale-110"
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
-        {/* Scroll Indicator */}
-        <button 
-          onClick={scrollToAbout}
-          className="animate-bounce hover:text-blue-400 transition-colors duration-300"
-        >
-          <ArrowDown size={32} />
-        </button>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}

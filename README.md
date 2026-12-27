@@ -1,104 +1,51 @@
-# 🌐 Narasimha Jampana — Personal Portfolio Website
+# Subba Narasimha Reddy Jampana — Portfolio
 
-> A clean, responsive personal portfolio website built to showcase my skills, projects, and experience as a B.Tech CSE student.
+Personal portfolio and digital resume for **Subba Narasimha Reddy Jampana**, Full Stack Developer (Python, React.js, FastAPI, PostgreSQL, Firebase).
 
-🔗 **Live Demo:** [narasimha-jampana.web.app](https://narasimha-jampana.web.app)
+Live Website: [https://narasimha-jampana.web.app/](https://narasimha-jampana.web.app/)
 
----
+## Tech Stack
 
-## 📸 Preview
+- **Framework:** React 18, TypeScript, Vite
+- **Styling:** Tailwind CSS (Light & Dark themes)
+- **Icons:** Lucide React
+- **Hosting:** Firebase Hosting (`narasimha-jampana`)
 
-<!-- Add a screenshot of your portfolio here -->
-> _Add a screenshot: drag and drop your portfolio screenshot here on GitHub_
-
----
-
-## ✨ Features
-
-- 👤 **About Me** — Introduction, background, and career goals
-- 🛠️ **Skills** — Tech stack with visual skill indicators
-- 💼 **Projects** — Showcase of real-world projects with live links
-- 📬 **Contact Form** — Visitors can reach out directly
-- 📄 **Resume Download** — One-click resume download
-- 📱 **Fully Responsive** — Works perfectly on mobile, tablet, and desktop
-- ⚡ **Fast Loading** — Hosted on Firebase for blazing fast performance
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Usage |
-|------------|-------|
-| HTML5 | Structure & content |
-| CSS3 | Styling, animations, responsive layout |
-| JavaScript | Interactivity & dynamic content |
-| Python | Backend / scripting support |
-| Firebase Hosting | Deployment & hosting |
-
----
-
-## 📁 Project Structure
-
-```
-portfolio/
-├── index.html        # Main HTML file
-├── style.css         # Stylesheet
-├── script.js         # JavaScript logic
-├── assets/
-│   ├── images/       # Profile photo, project screenshots
-│   └── resume.pdf    # Downloadable resume
-└── README.md
-```
-
----
-
-## 🚀 Getting Started
-
-To run this project locally:
+## Local Development
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/Narasimha-jampana/Narasimha-Jampana-Portfolio-Project.git
-
-# 2. Navigate into the folder
-cd Narasimha-Jampana-Portfolio-Project
-
-# 3. Open in browser
-open index.html
+npm install
+npm run dev
 ```
 
-> No installation or dependencies required — it runs directly in the browser!
-
----
-
-## 🌍 Deployment
-
-This project is deployed using **Firebase Hosting**.
+## Production Build & Lint
 
 ```bash
-# Install Firebase CLI
-npm install -g firebase-tools
-
-# Login and deploy
-firebase login
-firebase deploy
+npm run lint
+npm run build
+npm run preview
 ```
 
----
+## Updating Portfolio Content
 
-## 📬 Contact
+All portfolio data is centralized in `src/data/`:
 
-**Subba Narasimha Reddy Jampana**
+- `src/data/profile.ts` — Name, role, bio, email, location, resume path, portrait path
+- `src/data/projects.ts` — Featured projects, screenshots, live/GitHub links, case studies
+- `src/data/skills.ts` — Technical skill categories and project references
+- `src/data/education.ts` — Education timeline and academic coursework
+- `src/data/certifications.ts` — Certifications and credential links
+- `src/data/socialLinks.ts` — GitHub, LinkedIn, LeetCode, HackerRank, and Email links
 
-- 🌐 Portfolio: [narasimha-jampana.web.app](https://narasimha-jampana.web.app)
-- 💻 GitHub: [@Narasimha-jampana](https://github.com/Narasimha-jampana)
+To update the downloadable resume:
+1. Replace `public/resume/Subba-Narasimha-Reddy-Jampana-Resume.pdf` with the new PDF.
+2. Keep the filename or update `resumePath` / `resumeDownloadName` in `src/data/profile.ts`.
 
----
+## Firebase Hosting Deployment
 
-## ⭐ Show Your Support
+Do **not** deploy without reviewing the local `npm run build` and `npm run preview` output first.
 
-If you like this project, please consider giving it a **⭐ star** on GitHub — it means a lot!
-
----
-
-_Built with ❤️ by Narasimha Jampana_
+```bash
+npm run build
+npx firebase-tools deploy --only hosting
+```

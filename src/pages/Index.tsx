@@ -1,81 +1,40 @@
-
-import { useState, useEffect } from 'react';
-import { ArrowDown, Download, Mail, Code, GraduationCap, Briefcase, Github, Linkedin } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Skills from '@/components/Skills';
-import Projects from '@/components/Projects';
-import Contact from '@/components/Contact';
-import Navigation from '@/components/Navigation';
-import ScrollToTop from '@/components/ScrollToTop';
+import { Navbar } from '@/components/Navbar';
+import { Hero } from '@/components/Hero';
+import { Projects } from '@/components/Projects';
+import { Skills } from '@/components/Skills';
+import { About } from '@/components/About';
+import { Education } from '@/components/Education';
+import { Certifications } from '@/components/Certifications';
+import { CodingProfiles } from '@/components/CodingProfiles';
+import { Resume } from '@/components/Resume';
+import { Contact } from '@/components/Contact';
+import { Footer } from '@/components/Footer';
 
 const Index = () => {
-  const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const offsetTop = element.offsetTop;
-          const offsetHeight = element.offsetHeight;
-          
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white overflow-x-hidden">
-      {/* Navigation */}
-      <Navigation activeSection={activeSection} />
-      
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen">
+    <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+      >
+        Skip to main content
+      </a>
+
+      <Navbar />
+
+      <main id="main-content">
         <Hero />
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="min-h-fit py-16 md:py-24">
-        <About />
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="min-h-fit py-16 md:py-24">
-        <Skills />
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="min-h-fit py-16 md:py-24">
         <Projects />
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="min-h-fit py-16 md:py-24">
+        <Skills />
+        <About />
+        <Education />
+        <Certifications />
+        <CodingProfiles />
+        <Resume />
         <Contact />
-      </section>
+      </main>
 
-      {/* Scroll to Top Button */}
-      <ScrollToTop />
-      
-      {/* Background Elements */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 -left-4 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 -right-4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-3/4 left-1/3 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
-      </div>
+      <Footer />
     </div>
   );
 };

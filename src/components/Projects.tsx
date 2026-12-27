@@ -1,215 +1,306 @@
-import { ExternalLink, Github, ShoppingCart, Bot, Code2, Activity, Citrus } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react';
+import { BookOpen, ExternalLink, Github, Info, Maximize2 } from 'lucide-react';
+import { ProjectItem, projects } from '@/data/projects';
+import { ProjectDetails } from '@/components/ProjectDetails';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
-interface ProjectCardProps {
-  title: string;
-  description: string;
-  features: string[];
-  technologies: string[];
-  icon: React.ReactNode;
-  gradient: string;
-  delay: number;
-  codeUrl?: string;
-  demoUrl?: string;
-}
+export function Projects() {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [enlargedProject, setEnlargedProject] = useState<ProjectItem | null>(null);
 
-const ProjectCard = ({
-  title,
-  description,
-  features,
-  technologies,
-  icon,
-  gradient,
-  delay,
-  codeUrl,
-  demoUrl
-}: ProjectCardProps) => {
-  const handleCodeClick = () => {
-    if (codeUrl) {
-      window.open(codeUrl, '_blank');
-    } else {
-      alert('Code repository will be available soon!');
-    }
-  };
-
-  const handleDemoClick = () => {
-    if (demoUrl) {
-      window.open(demoUrl, '_blank');
-    } else {
-      alert('Live demo will be available soon!');
-    }
-  };
+  const flagship = projects.find((p) => p.featured);
+  const secondary = projects.filter((p) => !p.featured);
 
   return (
-    <Card className={`group bg-slate-800/50 backdrop-blur-lg border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/10 animate-fade-in`} style={{
-      animationDelay: `${delay}ms`
-    }}>
-      <CardContent className="p-8">
-        {/* Project Icon */}
-        <div className={`w-16 h-16 ${gradient} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-          {icon}
-        </div>
-
-        {/* Project Title */}
-        <h3 className="text-2xl font-semibold text-white mb-4 group-hover:text-blue-400 transition-colors duration-300">
-          {title}
-        </h3>
-
-        {/* Project Description */}
-        <p className="text-gray-300 mb-6 leading-relaxed">
-          {description}
-        </p>
-
-        {/* Features */}
-        <div className="mb-6">
-          <h4 className="text-sm font-semibold text-blue-400 mb-3 uppercase tracking-wide">Key Features</h4>
-          <ul className="space-y-2">
-            {features.map((feature, index) => <li key={index} className="flex items-center text-gray-300 text-sm">
-                <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mr-3"></div>
-                {feature}
-              </li>)}
-          </ul>
-        </div>
-
-        {/* Technologies */}
-        <div className="mb-6">
-          <h4 className="text-sm font-semibold text-cyan-400 mb-3 uppercase tracking-wide">Technologies</h4>
-          <div className="flex flex-wrap gap-2">
-            {technologies.map((tech, index) => <span key={index} className="px-3 py-1 bg-slate-700/50 text-cyan-400 rounded-full text-xs font-medium border border-cyan-500/20">
-                {tech}
-              </span>)}
-          </div>
-        </div>
-
-        {/* Project Links */}
-        <div className="flex gap-3">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            onClick={handleCodeClick}
-            className="border-blue-500/50 text-blue-400 hover:bg-blue-500/10 transition-all duration-300 hover:scale-105"
+    <section id="projects" className="scroll-mt-20 py-14 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="max-w-2xl">
+          <h2
+            className="font-heading font-bold text-foreground"
+            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)' }}
           >
-            <Github className="h-4 w-4 mr-2" />
-            Code
-          </Button>
-          <Button 
-            variant="outline" 
-            size="sm" 
-            onClick={handleDemoClick}
-            className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 hover:scale-105"
-          >
-            <ExternalLink className="h-4 w-4 mr-2" />
-            Demo
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
-  );
-};
-
-const Projects = () => {
-  // Version: 1.0.5 - Forcing hash update
-  const projects = [
-    {
-      title: "B-Mart Supermarket App",
-      description: "A premium, mobile-first supermarket web app for B-Mart featuring modern design, smart product filtering, and a seamless WhatsApp-based ordering system.",
-      features: ["Smart product filtering", "WhatsApp ordering", "Mobile-first design", "Inventory tracking", "Real-time stock updates"],
-      technologies: ["React", "Firebase", "Tailwind CSS", "WhatsApp API"],
-      icon: <ShoppingCart className="h-8 w-8 text-white" />,
-      gradient: "bg-gradient-to-br from-green-500 to-emerald-600",
-      delay: 200,
-      codeUrl: "https://github.com/Narasimha-jampana/B-Mart-supermart-",
-      demoUrl: "https://bmart-supermarket-app-9214a.web.app"
-    },
-    {
-      title: "Kali AI Assistant",
-      description: "An intelligent conversational agent designed to provide instant support and accurate information using advanced natural language processing.",
-      features: ["Instant responses", "NLP processing", "Context awareness", "Multilingual support", "API integration"],
-      technologies: ["Python", "OpenAI", "React", "Flask"],
-      icon: <Bot className="h-8 w-8 text-white" />, 
-      gradient: "bg-gradient-to-br from-blue-500 to-indigo-600",
-      delay: 400,
-      codeUrl: "https://github.com/Narasimha-jampana/Kali-Ai-Ai-chartbot-project-",
-      demoUrl: "https://kali-ai-nj.web.app"
-    },
-    {
-      title: "Code Conveter: Make Logic, Not Language",
-      description: "A powerful developer utility that translates code snippets between different programming languages accurately while maintaining syntax integrity.",
-      features: ["Multi-language support", "Syntax highlighting", "Real-time conversion", "Code optimization", "User-friendly interface"],
-      technologies: ["JavaScript", "React", "PrismJS", "Node.js"],
-      icon: <Code2 className="h-8 w-8 text-white" />,
-      gradient: "bg-gradient-to-br from-purple-500 to-pink-600",
-      delay: 600,
-      codeUrl: "https://github.com/Narasimha-jampana/Code-Conveter-Make-Logic-Not-Language-",
-      demoUrl: "https://code-converter-nj.web.app"
-    },
-    {
-      title: "SLP Doctor - Voice Therapy",
-      description: "A specialized health-tech application for Speech-Language Pathologists to assist with voice frequency analysis and therapy progress tracking.",
-      features: ["Voice analysis", "Progress tracking", "Therapy modules", "Audio recording", "Report generation"],
-      technologies: ["React", "Web Audio API", "Firebase", "Chart.js"],
-      icon: <Activity className="h-8 w-8 text-white" />,
-      gradient: "bg-gradient-to-br from-orange-500 to-rose-600",
-      delay: 800,
-      codeUrl: "https://github.com/Narasimha-jampana/SNL-Webpage",
-      demoUrl: "https://snl-voice.web.app"
-    },
-    {
-      title: "Fresh Juice Showcase",
-      description: "A vibrant, premium product showcase for a fresh juice brand, featuring smooth landing page transitions and interactive flavor profiles.",
-      features: ["Dynamic flavor selection", "Premium animations", "Interactive product cards", "Mobile-responsive showcase", "Modern aesthetic"],
-      technologies: ["React", "Framer Motion", "Tailwind CSS", "Vite"],
-      icon: <Citrus className="h-8 w-8 text-white" />,
-      gradient: "bg-gradient-to-br from-yellow-400 to-orange-500",
-      delay: 1000,
-      codeUrl: "https://github.com/Narasimha-jampana/Fresh-Juice",
-      demoUrl: "https://fresh-juice-showcase-premium.web.app"
-    }
-  ];
-
-  return (
-    <div className="container mx-auto px-6">
-      <span className="hidden">v1.0.7</span>
-      <div className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-          Featured Projects
-        </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto rounded-full mb-6"></div>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-          Here are some of the projects I've built to demonstrate my programming skills and problem-solving abilities
-        </p>
-      </div>
-
-      {/* Projects Grid */}
-      <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
-        {projects.map((project, index) => <ProjectCard key={index} {...project} />)}
-      </div>
-
-      {/* Future Projects Section */}
-      <Card className="bg-slate-800/50 backdrop-blur-lg border-slate-700/50 max-w-4xl mx-auto">
-        <CardContent className="p-8 text-center">
-          <h3 className="text-2xl font-semibold text-white mb-4">More Projects Coming Soon</h3>
-
-          <p className="text-gray-300 mb-6 leading-relaxed">
-            I'm continuously working on new projects to expand my portfolio and explore different 
-            technologies. Stay tuned for web applications, data analysis projects, and more innovative solutions.
+            Featured Projects
+          </h2>
+          <p className="mt-2 text-base text-muted-foreground">
+            Full-stack and frontend applications built with React.js, Python, FastAPI, PostgreSQL, and Firebase.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <span className="px-4 py-2 bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 rounded-full text-amber-400 font-medium">
-              Web Development
-            </span>
-            <span className="px-4 py-2 bg-gradient-to-r from-green-500/20 to-teal-500/20 border border-green-500/30 rounded-full text-green-400 font-medium">
-              Data Analysis
-            </span>
-            <span className="px-4 py-2 bg-gradient-to-r from-rose-500/20 to-pink-500/20 border border-rose-500/30 rounded-full text-rose-400 font-medium">
-              GUI Applications
-            </span>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-};
+        </div>
 
-export default Projects;
+        {/* Flagship Project */}
+        {flagship && (
+          <article className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow duration-200 hover:shadow-md">
+            <div className="grid lg:grid-cols-12">
+              {/* Browser-style Preview Frame */}
+              <div className="flex flex-col justify-center border-b border-border bg-surface p-5 sm:p-6 lg:col-span-6 lg:border-b-0 lg:border-r">
+                <div className="flex items-center justify-between rounded-t-lg border border-b-0 border-border bg-card px-3 py-2">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                  </div>
+                  <span className="truncate font-mono text-[11px] text-muted-foreground">
+                    me-store-12.web.app
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEnlargedProject(flagship)}
+                    aria-label={`Enlarge ${flagship.name} screenshot`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setEnlargedProject(flagship)}
+                  aria-label={`View full ${flagship.name} screenshot`}
+                  className="group relative aspect-[16/10] w-full overflow-hidden rounded-b-lg border border-border bg-background text-left"
+                >
+                  <img
+                    src={flagship.screenshot}
+                    alt={flagship.screenshotAlt}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                  />
+                </button>
+              </div>
+
+              {/* Content */}
+              <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-6">
+                <div>
+                  <span className="inline-flex items-center rounded-md border border-primary/30 bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-primary">
+                    Flagship Project
+                  </span>
+                  <h3 className="mt-3 font-heading text-2xl font-bold text-foreground">
+                    {flagship.title}
+                  </h3>
+                  <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">
+                    {flagship.summary}
+                  </p>
+
+                  {flagship.reviewerNote && (
+                    <div className="mt-4 flex items-start gap-2 rounded-lg border border-border bg-surface p-3 text-xs sm:text-sm text-foreground">
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{flagship.reviewerNote}</span>
+                    </div>
+                  )}
+
+                  <div className="mt-4 rounded-lg border border-border bg-surface/60 p-3 text-xs text-muted-foreground">
+                    <span className="font-semibold text-foreground">Live Application:</span> React.js + Firebase
+                    <span className="mx-2 text-border">|</span>
+                    <span className="font-semibold text-foreground">Separate REST Backend:</span> Python + FastAPI + PostgreSQL
+                  </div>
+
+                  <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                    {flagship.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {flagship.technologies.slice(0, 10).map((tech) => (
+                      <span
+                        key={`${tech.group ?? 't'}-${tech.label}`}
+                        className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-foreground"
+                      >
+                        {tech.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-border pt-5">
+                  <a
+                    href={flagship.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <span>{flagship.liveLabel}</span>
+                  </a>
+
+                  {flagship.githubUrl && (
+                    <a
+                      href={flagship.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                    >
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(flagship)}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-muted"
+                  >
+                    <BookOpen className="h-4 w-4" aria-hidden="true" />
+                    <span>Case Study</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* Secondary Projects Grid */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {secondary.map((project) => (
+            <article
+              key={project.id}
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div className="border-b border-border bg-surface p-3.5 sm:p-4">
+                <div className="flex items-center justify-between rounded-t-lg border border-b-0 border-border bg-card px-3 py-1.5">
+                  <span className="truncate font-mono text-[11px] text-muted-foreground">
+                    {project.liveUrl.replace('https://', '').replace(/\/$/, '')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEnlargedProject(project)}
+                    aria-label={`Enlarge ${project.name} screenshot`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEnlargedProject(project)}
+                  aria-label={`View full ${project.name} screenshot`}
+                  className="group relative aspect-[16/10] w-full overflow-hidden rounded-b-lg border border-border bg-background text-left"
+                >
+                  <img
+                    src={project.screenshot}
+                    alt={project.screenshotAlt}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                  />
+                </button>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 className="font-heading text-xl font-bold text-foreground">
+                    {project.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {project.summary}
+                  </p>
+
+                  <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech.label}
+                        className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-foreground"
+                      >
+                        {tech.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-2.5 border-t border-border pt-4">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <span>{project.liveLabel}</span>
+                  </a>
+
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                    >
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-muted"
+                  >
+                    <span>View Details</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Case Study Modal */}
+      <ProjectDetails
+        project={selectedProject}
+        open={selectedProject !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProject(null);
+        }}
+      />
+
+      {/* Screenshot Lightbox Modal */}
+      <Dialog
+        open={enlargedProject !== null}
+        onOpenChange={(open) => {
+          if (!open) setEnlargedProject(null);
+        }}
+      >
+        <DialogContent className="max-w-5xl border-border bg-card p-4 sm:p-6">
+          <DialogHeader>
+            <DialogTitle className="font-heading text-lg font-bold text-foreground">
+              {enlargedProject?.title}
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              Application preview screenshot
+            </DialogDescription>
+          </DialogHeader>
+          {enlargedProject && (
+            <div className="mt-2 overflow-hidden rounded-lg border border-border bg-surface">
+              <img
+                src={enlargedProject.screenshot}
+                alt={enlargedProject.screenshotAlt}
+                width={1280}
+                height={800}
+                className="max-h-[75vh] w-full object-contain"
+              />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
